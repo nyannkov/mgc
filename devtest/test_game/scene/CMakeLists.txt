@@ -39,6 +39,11 @@ add_subdirectory(scenes/scene_stage_3_7)
 add_subdirectory(scenes/scene_stage_4_1)
 add_subdirectory(scenes/scene_stage_4_2)
 add_subdirectory(scenes/scene_stage_4_3)
+add_subdirectory(scenes/scene_stage_4_4)
+add_subdirectory(scenes/scene_stage_4_5)
+add_subdirectory(scenes/scene_stage_4_6)
+add_subdirectory(scenes/scene_stage_4_7)
+add_subdirectory(scenes/scene_stage_5_1)
 add_subdirectory(scenes/scene_shop)
 add_subdirectory(scenes/scene_log_terminal)
 add_subdirectory(scenes/scene_game_over)
@@ -76,6 +81,11 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     scene_stage_4_1
     scene_stage_4_2
     scene_stage_4_3
+    scene_stage_4_4
+    scene_stage_4_5
+    scene_stage_4_6
+    scene_stage_4_7
+    scene_stage_5_1
     scene_shop
     scene_log_terminal
     scene_game_over

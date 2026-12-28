@@ -27,12 +27,12 @@ void SceneObjects_Stage4_3::init() {
 //        { SceneId::Stage4_1, 3 }
 //    );
 
-//    gate_4_.spawn({MGC_CELL2PIXEL(99), MGC_CELL2PIXEL(75)});
-//    gate_4_.set_gate_type(prop::GateType::Type2);
-//    gate_4_.close();
-//    gate_4_.set_scene_transition_request(
-//        { SceneId::Stage4_1, 4 }
-//    );
+    glow_gate_1_.spawn({MGC_CELL2PIXEL(133), MGC_CELL2PIXEL(47)});
+    glow_gate_1_.open();
+    glow_gate_1_.set_scene_transition_request(
+        { SceneId::Stage4_4 }
+    );
+
     signboard_.spawn({MGC_CELL2PIXEL(99), MGC_CELL2PIXEL(75)});
     signboard_.set_talkflow_request({
         &talkscript_1,

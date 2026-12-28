@@ -39,6 +39,7 @@ set(CXX_SOURCES
     entity/event/teleport/teleport.cpp
     entity/event/visit/visit.cpp
     entity/event/light_effect/light_effect.cpp
+    entity/event/transition_zone/transition_zone.cpp
     entity/attack/attack_player/attack_player.cpp
     entity/attack/attack_lance/attack_lance.cpp
     entity/item/potion/potion.cpp

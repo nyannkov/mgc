@@ -23,19 +23,18 @@ Scene_Corridor::Scene_Corridor(GameContext& ctx)
 void Scene_Corridor::init() {
     
     switch ( id_prev() ) {
-    case SceneId::TowerFront:
-        scx_.player.reset_state_for_placement(
-            {MGC_CELL2PIXEL(4), MGC_CELL2PIXEL(10)},
-            PlayerAnimState::StandRight
-        );
-        break;
     case SceneId::Stage1_1:
         scx_.player.reset_state_for_placement(
             {MGC_CELL2PIXEL(36), MGC_CELL2PIXEL(10)},
             PlayerAnimState::StandLeft
         );
         break;
+    case SceneId::TowerFront:/*FALLTHROUGH*/
     default:
+        scx_.player.reset_state_for_placement(
+            {MGC_CELL2PIXEL(4), MGC_CELL2PIXEL(10)},
+            PlayerAnimState::StandRight
+        );
         break;
     }
     scx_.sound.stop_background_music();

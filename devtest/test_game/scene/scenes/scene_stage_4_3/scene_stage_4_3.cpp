@@ -26,18 +26,18 @@ void Scene_Stage4_3::init() {
     
     if ( id_prev() == SceneId::Stage4_2 ) {
         scx_.player.reset_state_for_placement(
-            {MGC_CELL2PIXEL(10), MGC_CELL2PIXEL(16)},
+            {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(16)},
             PlayerAnimState::StandRight
         );
 
-    } else if ( id_prev() == SceneId::LogTerminal ) {
+    } else if ( id_prev() == SceneId::Stage4_4 ) {
         scx_.player.reset_state_for_placement(
-            {MGC_CELL2PIXEL(92), MGC_CELL2PIXEL(75)},
+            {MGC_CELL2PIXEL(132), MGC_CELL2PIXEL(47)},
             PlayerAnimState::StandRight
         );
     } else {
         scx_.player.reset_state_for_placement(
-            {MGC_CELL2PIXEL(10), MGC_CELL2PIXEL(16)},
+            {MGC_CELL2PIXEL(138), MGC_CELL2PIXEL(10)},
             PlayerAnimState::StandRight
         );
     }

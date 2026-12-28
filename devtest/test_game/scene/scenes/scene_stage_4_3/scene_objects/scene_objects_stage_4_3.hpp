@@ -9,6 +9,7 @@
 #include "entity/item/potion/potion.hpp"
 #include "entity/item/elixir/elixir.hpp"
 #include "entity/prop/gate/gate.hpp"
+#include "entity/prop/glow_gate/glow_gate.hpp"
 #include "entity/prop/signboard/signboard.hpp"
 #include "entity/prop/teleporter/teleporter.hpp"
 #include "entity/prop/portal/portal.hpp"
@@ -27,6 +28,7 @@ struct SceneObjects_Stage4_3 : ISceneObjects {
           gate_3_(scx.gamepad),
           gate_4_(scx.gamepad),
           portal_1_(scx.gamepad, scx.timer),
+          glow_gate_1_(scx.gamepad),
           teleporters_ {
             prop::Teleporter(scx.gamepad),
             prop::Teleporter(scx.gamepad),
@@ -56,6 +58,7 @@ struct SceneObjects_Stage4_3 : ISceneObjects {
             &gate_3_,
             &gate_4_,
             &portal_1_,
+            &glow_gate_1_,
             &teleporters_[0],
             &teleporters_[1],
             &teleporters_[2],
@@ -111,8 +114,9 @@ private:
     prop::Gate gate_3_;
     prop::Gate gate_4_;
     prop::Portal portal_1_;
+    prop::GlowGate glow_gate_1_;
     std::array<prop::Teleporter, 20> teleporters_;
-    std::array<prop::Prop*, 26> props_;
+    std::array<prop::Prop*, 27> props_;
 };
 
 } // namespace app

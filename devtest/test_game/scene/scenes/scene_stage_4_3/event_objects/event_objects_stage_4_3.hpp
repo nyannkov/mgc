@@ -37,7 +37,6 @@ struct EventObjects_Stage4_3 : IEventObjects {
         light_effect_.set_wide_mode(
             equipment_info_.item.has_item_at(ItemId::Lantern)
         );
-
         warp_.set_destination(SceneId::Shop);
     }
 

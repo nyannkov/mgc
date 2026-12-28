@@ -29,11 +29,11 @@ void Scene_Stage2_4::init() {
             {MGC_CELL2PIXEL(3), MGC_CELL2PIXEL(2)},
             PlayerAnimState::StandRight
         );
-    //} else if ( id_prev() == SceneId::Stage2_3 ) {
-    //    scx_.player.reset_state_for_placement(
-    //        {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(2)},
-    //        PlayerAnimState::StandLeft
-    //    );
+    } else if ( id_prev() == SceneId::Stage4_7 ) {
+        scx_.player.reset_state_for_placement(
+            {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(2)},
+            PlayerAnimState::StandLeft
+        );
     } else if ( id_prev() == SceneId::Shop ) {
         scx_.player.reset_state_for_placement(
             {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(30)},

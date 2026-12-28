@@ -15,6 +15,7 @@ struct SceneBase : IScene {
     explicit SceneBase(GameContext& ctx)
         : id_prev_(ctx.world_state.scene_info.prev_scene_id()),
           from_gate_id_(ctx.world_state.scene_info.from_gate_id()),
+          last_exit_code_(ctx.world_state.scene_info.last_exit_code()),
           talkflow_effects_(ctx.platform.sound_controller),
           scx_ {
             ctx.platform.sound_controller,
@@ -67,6 +68,7 @@ struct SceneBase : IScene {
 protected:
     SceneId id_prev() const { return id_prev_; }
     uint32_t from_gate_id() const { return from_gate_id_; }
+    int32_t last_exit_code() const { return last_exit_code_; }
     TalkflowControllerT talkflow_;
     TalkflowEffects talkflow_effects_;
     StatusDisplayRequest& status_display_request_;
@@ -112,6 +114,7 @@ protected:
 private:
     const SceneId id_prev_;
     const uint32_t from_gate_id_;
+    const int32_t last_exit_code_;
     int bgm_id_ = MML_BGM_COUNT;
     bool menu_request_ = false;
     bool scene_change_request_ = false;
