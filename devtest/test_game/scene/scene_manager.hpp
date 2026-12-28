@@ -24,21 +24,21 @@ struct SceneManager {
         ctx_.world_state.player.add_money(100);
 
         //test
-        equipment_info_.weapon.add(WeaponId::Boomerang);
-        equipment_info_.weapon.add(WeaponId::Yoyo);
-        equipment_info_.weapon.add(WeaponId::FireworksBall);
-        equipment_info_.weapon.equip(WeaponId::FireworksBall);
-        equipment_info_.item.add(ItemId::DivingEquipment);
-        equipment_info_.item.add(ItemId::VioletJewel);
-        equipment_info_.item.add(ItemId::YellowJewel);
-        equipment_info_.item.add(ItemId::Lantern);
-        ctx_.world_state.player.add_money(1000);
+        //equipment_info_.weapon.add(WeaponId::Boomerang);
+        //equipment_info_.weapon.add(WeaponId::Yoyo);
+        //equipment_info_.weapon.add(WeaponId::FireworksBall);
+        //equipment_info_.weapon.equip(WeaponId::FireworksBall);
+        //equipment_info_.item.add(ItemId::DivingEquipment);
+        //equipment_info_.item.add(ItemId::VioletJewel);
+        //equipment_info_.item.add(ItemId::YellowJewel);
+        //equipment_info_.item.add(ItemId::Lantern);
+        //ctx_.world_state.player.add_money(1000);
         //ctx_.world_state.checkpoint_info.advance_checkpoint(Checkpoint::WonTheStage2Boss);
         //ctx_.world_state.checkpoint_info.advance_checkpoint(Checkpoint::WonTheStage3Boss);
 
         menu_.init();
 
-        //set_scene(app::SceneId::Title);
+        set_scene(app::SceneId::Title);
         //set_scene(app::SceneId::Corridor);
         //set_scene(app::SceneId::Shop);
         //set_scene(app::SceneId::LogTerminal);
@@ -71,7 +71,8 @@ struct SceneManager {
         //set_scene(app::SceneId::Stage4_3);
         //set_scene(app::SceneId::Stage4_4);
         //set_scene(app::SceneId::Stage4_5);
-        set_scene(app::SceneId::Stage4_7);
+        //set_scene(app::SceneId::Stage4_7);
+        //set_scene(app::SceneId::Stage5_1);
     }
 
     void update() {

@@ -46,7 +46,7 @@ static const char * const mml_bgm_stage5 =
             "L8 [2 O3 [3 G B | >D ] ]"
             "L8 O3 [3 A > C | E ]"
         "|"
-            "L8 O3 [3 A > C | E ]"
+            "L8 O3 [3 G B | >D ]"
         "]"
             "L8  O3  A > C  E  G   >C# E  A >C#"
 
@@ -85,8 +85,11 @@ static const char * const mml_bgm_stage5 =
             "O1 [2 V15[8  D8 $< ] ]"
             "O1 [2 V15[8  A8 $< ] ]"
             "O1 [2 V15[8  G8 $< ] ]"
-            "O1 [2 V15[8  A8 $< ] ]"
+        "|"
+            "O1 V15[8  A8 $< ]"
+            "O1 V15[8  G8 $< ]"
         "]"
+            "O1 [2 V15[8  A8 $< ] ]"
 
         "[7 R1]"
         "R2"
