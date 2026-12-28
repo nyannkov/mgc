@@ -127,7 +127,7 @@ static const char * const mml_bgm_stage5 =
             "V12 O5 [8 G16 G16 $<]"
             "V11 O5 [8 B16 B16 $<]"
             "V12 O6 [8 C16 C16 $<]"
-            "V11 O5 [8 B16 B16 $<]"
+            "V11 O5 [8 G16 G16 $<]"
         "]"
             "R2"
             "V13 O5 [8 A16 A16 $<]"
