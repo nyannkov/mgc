@@ -59,6 +59,7 @@ talkscript:
             - { tag: CASE_2, value: 1, next: shop_shopping_content_case_2 }
             - { tag: CASE_3, value: 2, next: shop_shopping_content_case_3 }
             - { tag: CASE_4, value: 3, next: shop_shopping_content_case_4 }
+            - { tag: CASE_5, value: 4, next: shop_shopping_content_case_5 }
           default:
             next: shop_shopping_content_case_1
       - end: true
@@ -77,7 +78,7 @@ talkscript:
           tag: "SHOPPING_CONTENT_CASE_2"
           items:
             - { item: "クッキー", value: 10, tag: COOKIE, next: shop_shopping_item_cookie }
-            - { item: "ダイビング機材", value: 3000, tag: DIVING_EQUIPMENT, next: shop_shopping_item_diving_equipment }
+            - { item: "ダイビング機材", value: 1000, tag: DIVING_EQUIPMENT, next: shop_shopping_item_diving_equipment }
             - { item: "やめる", cancel: true }
       - end: true
 
@@ -96,6 +97,15 @@ talkscript:
           items:
             - { item: "クッキー", value: 10, tag: COOKIE, next: shop_shopping_item_cookie }
             - { item: "花火", value: 500, tag: FIREWORK, next: shop_shopping_item_firework }
+            - { item: "やめる", cancel: true }
+      - end: true
+
+    shop_shopping_content_case_5:
+      - choice:
+          tag: "SHOPPING_CONTENT_CASE_5"
+          items:
+            - { item: "クッキー", value: 10, tag: COOKIE, next: shop_shopping_item_cookie }
+            - { item: "ランタン", value: 200, tag: LANTERN, next: shop_shopping_item_lantern }
             - { item: "やめる", cancel: true }
       - end: true
 
@@ -120,6 +130,10 @@ talkscript:
 
     shop_shopping_item_diving_equipment:
       - message: "海の中でお魚と一緒に泳いでみませんか？\\nとっても楽しいですよ！"
+        next: shop_shopping_check
+
+    shop_shopping_item_lantern:
+      - message: "だいぶ古いランタンなのですが、すごくしっかりしているんですよ。"
         next: shop_shopping_check
 
     shop_shopping_check:
@@ -242,6 +256,17 @@ talkscript:
      - message: "個体の口から、\\n高密度のエネルギー放出を確認した。"
      - end: true
 
+    log_3:
+     - message: "実験中に爆発が発生。"
+     - message: "設備は倒壊し、個体の意識は停止した。"
+     - end: true
+
+    log_5:
+     - message: "〜計画変更について〜"
+     - message: "意識停止後の個体から、エネルギーを取り出せることが分かった。"
+     - message: "当初の計画を変更し、この状態の維持と活用を進める。"
+     - end: true
+
     found_jewel_1:
      - { message: "何か落ちている．．．。" }
      - { message: "紫色のガラス玉(？)を拾った。", end: true }
@@ -249,6 +274,14 @@ talkscript:
     found_jewel_2:
      - { message: "何か落ちている．．．。" }
      - { message: "藍色のガラス玉(？)を拾った。", end: true }
+
+    found_jewel_3:
+     - { message: "何か落ちている．．．。" }
+     - { message: "青色のガラス玉(？)を拾った。", end: true }
+
+    found_jewel_5:
+     - { message: "何か落ちている．．．。" }
+     - { message: "黄色のガラス玉(？)を拾った。", end: true }
 
     password_success:
       - { message: "LOAD COMPLETE!", end: true }

@@ -29,11 +29,11 @@ void Scene_Stage2_4::init() {
             {MGC_CELL2PIXEL(3), MGC_CELL2PIXEL(2)},
             PlayerAnimState::StandRight
         );
-    //} else if ( id_prev() == SceneId::Stage2_3 ) {
-    //    scx_.player.reset_state_for_placement(
-    //        {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(2)},
-    //        PlayerAnimState::StandLeft
-    //    );
+    } else if ( id_prev() == SceneId::Stage4_7 ) {
+        scx_.player.reset_state_for_placement(
+            {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(2)},
+            PlayerAnimState::StandLeft
+        );
     } else if ( id_prev() == SceneId::Shop ) {
         scx_.player.reset_state_for_placement(
             {MGC_CELL2PIXEL(12), MGC_CELL2PIXEL(30)},
@@ -71,24 +71,7 @@ void Scene_Stage2_4::init() {
 
 void Scene_Stage2_4::update() {
 
-    SceneId id_next;
-    
-    if ( scx_.gamepad.just_pressed(mgc::platform::input::Key::Menu) ) {
-        set_menu_request();
-        return;
-    }
-
-    scene::update(scx_, talkflow_, &camera_);
-
-    bool r = scene::check_scene_transition_request(
-            scx_,
-            game_over_effect_,
-            id_next
-    );
-
-    if ( r ) {
-        set_scene_change_request(id_next);
-    }
+    update_common(&camera_);
 }
 
 void Scene_Stage2_4::draw(mgc::graphics::Framebuffer& fb) {

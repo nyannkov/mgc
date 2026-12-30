@@ -23,19 +23,18 @@ Scene_Corridor::Scene_Corridor(GameContext& ctx)
 void Scene_Corridor::init() {
     
     switch ( id_prev() ) {
-    case SceneId::TowerFront:
-        scx_.player.reset_state_for_placement(
-            {MGC_CELL2PIXEL(4), MGC_CELL2PIXEL(10)},
-            PlayerAnimState::StandRight
-        );
-        break;
     case SceneId::Stage1_1:
         scx_.player.reset_state_for_placement(
             {MGC_CELL2PIXEL(36), MGC_CELL2PIXEL(10)},
             PlayerAnimState::StandLeft
         );
         break;
+    case SceneId::TowerFront:/*FALLTHROUGH*/
     default:
+        scx_.player.reset_state_for_placement(
+            {MGC_CELL2PIXEL(4), MGC_CELL2PIXEL(10)},
+            PlayerAnimState::StandRight
+        );
         break;
     }
     scx_.sound.stop_background_music();
@@ -61,24 +60,7 @@ void Scene_Corridor::init() {
 
 void Scene_Corridor::update() {
 
-    SceneId id_next;
-    
-    if ( scx_.gamepad.just_pressed(mgc::platform::input::Key::Menu) ) {
-        set_menu_request();
-        return;
-    }
-
-    scene::update(scx_, talkflow_, &camera_);
-
-    bool r = scene::check_scene_transition_request(
-            scx_,
-            game_over_effect_,
-            id_next
-    );
-
-    if ( r ) {
-        set_scene_change_request(id_next);
-    }
+    update_common(&camera_);
 }
 
 void Scene_Corridor::draw(mgc::graphics::Framebuffer& fb) {

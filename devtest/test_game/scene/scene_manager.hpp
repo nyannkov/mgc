@@ -18,7 +18,28 @@ struct SceneManager {
           menu_(ctx) { }
 
     void init() {
+
+        equipment_info_.weapon.add(WeaponId::Claw);
+        equipment_info_.weapon.equip(WeaponId::Claw);
+        ctx_.world_state.player.add_money(100);
+
+        //test
+        //equipment_info_.weapon.add(WeaponId::Boomerang);
+        //equipment_info_.weapon.add(WeaponId::Yoyo);
+        //equipment_info_.weapon.add(WeaponId::FireworksBall);
+        //equipment_info_.weapon.equip(WeaponId::FireworksBall);
+        //equipment_info_.item.add(ItemId::DivingEquipment);
+        //equipment_info_.item.add(ItemId::VioletJewel);
+        //equipment_info_.item.add(ItemId::YellowJewel);
+        //equipment_info_.item.add(ItemId::Lantern);
+        //ctx_.world_state.player.add_money(1000);
+        //ctx_.world_state.checkpoint_info.advance_checkpoint(Checkpoint::WonTheStage2Boss);
+        //ctx_.world_state.checkpoint_info.advance_checkpoint(Checkpoint::WonTheStage3Boss);
+
+        menu_.init();
+
         set_scene(app::SceneId::Title);
+        //set_scene(app::SceneId::Corridor);
         //set_scene(app::SceneId::Shop);
         //set_scene(app::SceneId::LogTerminal);
         //set_scene(app::SceneId::Stage1_1);
@@ -42,22 +63,16 @@ struct SceneManager {
         //set_scene(app::SceneId::Stage3_3);
         //set_scene(app::SceneId::Stage3_4);
         //set_scene(app::SceneId::Stage3_5);
-
-        equipment_info_.weapon.add(WeaponId::Claw);
-        equipment_info_.weapon.equip(WeaponId::Claw);
-        ctx_.world_state.player.add_money(100);
-
-        //test
-        //equipment_info_.weapon.add(WeaponId::Boomerang);
-        //equipment_info_.weapon.add(WeaponId::Yoyo);
-        //equipment_info_.weapon.add(WeaponId::FireworksBall);
-        //equipment_info_.weapon.equip(WeaponId::FireworksBall);
-        //equipment_info_.item.add(ItemId::DivingEquipment);
-        //equipment_info_.item.add(ItemId::VioletJewel);
-        //ctx_.world_state.player.add_money(1000);
-        //ctx_.world_state.checkpoint_info.advance_checkpoint(Checkpoint::WonTheStage2Boss);
-
-        menu_.init();
+        //set_scene(app::SceneId::Stage3_6);
+        //set_scene(app::SceneId::Stage3_7);
+        //set_scene(app::SceneId::Stage4_1);
+        //set_scene(app::SceneId::Stage4_1);
+        //set_scene(app::SceneId::Stage4_2);
+        //set_scene(app::SceneId::Stage4_3);
+        //set_scene(app::SceneId::Stage4_4);
+        //set_scene(app::SceneId::Stage4_5);
+        //set_scene(app::SceneId::Stage4_7);
+        //set_scene(app::SceneId::Stage5_1);
     }
 
     void update() {
@@ -114,7 +129,7 @@ private:
 
         if ( fade_state == ScreenFaderState::None ) {
             scene_->update();
-            if ( scene_->has_scene_change_request() ) {
+            if ( scene_->has_scene_trans_request() ) {
                 screen_fader_.request_fade_out();
             }
         } else {
@@ -130,9 +145,11 @@ private:
     }
 
     void change_next_scene() {
-        if ( scene_ && scene_->has_scene_change_request() ) {
+        if ( scene_ && scene_->has_scene_trans_request() ) {
             scene_info_.set_prev_scene_id(scene_->id());
-            set_scene(scene_->id_next());
+            scene_info_.set_from_gate_id(scene_->scene_trans_req_info().gate_id);
+            scene_info_.set_last_exit_code(scene_->scene_trans_req_info().exit_code);
+            set_scene(scene_->scene_trans_req_info().id_next);
             screen_fader_.request_fade_in();
         }
     }

@@ -25,6 +25,16 @@
 #include "scenes/scene_stage_3_3/scene_stage_3_3.hpp"
 #include "scenes/scene_stage_3_4/scene_stage_3_4.hpp"
 #include "scenes/scene_stage_3_5/scene_stage_3_5.hpp"
+#include "scenes/scene_stage_3_6/scene_stage_3_6.hpp"
+#include "scenes/scene_stage_3_7/scene_stage_3_7.hpp"
+#include "scenes/scene_stage_4_1/scene_stage_4_1.hpp"
+#include "scenes/scene_stage_4_2/scene_stage_4_2.hpp"
+#include "scenes/scene_stage_4_3/scene_stage_4_3.hpp"
+#include "scenes/scene_stage_4_4/scene_stage_4_4.hpp"
+#include "scenes/scene_stage_4_5/scene_stage_4_5.hpp"
+#include "scenes/scene_stage_4_6/scene_stage_4_6.hpp"
+#include "scenes/scene_stage_4_7/scene_stage_4_7.hpp"
+#include "scenes/scene_stage_5_1/scene_stage_5_1.hpp"
 #include "scenes/scene_shop/scene_shop.hpp"
 #include "scenes/scene_log_terminal/scene_log_terminal.hpp"
 #include "scenes/scene_game_over/scene_game_over.hpp"
@@ -110,6 +120,36 @@ IScene* SceneFactory::create_scene(SceneId id, GameContext& ctx) {
         break;
     case SceneId::Stage3_5:
         pool.create<Scene_Stage3_5>(ctx);
+        break;
+    case SceneId::Stage3_6:
+        pool.create<Scene_Stage3_6>(ctx);
+        break;
+    case SceneId::Stage3_7:
+        pool.create<Scene_Stage3_7>(ctx);
+        break;
+    case SceneId::Stage4_1:
+        pool.create<Scene_Stage4_1>(ctx);
+        break;
+    case SceneId::Stage4_2:
+        pool.create<Scene_Stage4_2>(ctx);
+        break;
+    case SceneId::Stage4_3:
+        pool.create<Scene_Stage4_3>(ctx);
+        break;
+    case SceneId::Stage4_4:
+        pool.create<Scene_Stage4_4>(ctx);
+        break;
+    case SceneId::Stage4_5:
+        pool.create<Scene_Stage4_5>(ctx);
+        break;
+    case SceneId::Stage4_6:
+        pool.create<Scene_Stage4_6>(ctx);
+        break;
+    case SceneId::Stage4_7:
+        pool.create<Scene_Stage4_7>(ctx);
+        break;
+    case SceneId::Stage5_1:
+        pool.create<Scene_Stage5_1>(ctx);
         break;
     case SceneId::Shop:
         pool.create<Scene_Shop>(ctx);

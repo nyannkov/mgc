@@ -98,6 +98,61 @@
 #include "resources/generated/map/map_stage_3_5_ladder.h"
 #include "resources/generated/map/map_stage_3_5_needle.h"
 #include "resources/generated/map/map_stage_3_5_one_way_block.h"
+#include "resources/generated/map/map_stage_3_6_block.h"
+#include "resources/generated/map/map_stage_3_6_ladder.h"
+#include "resources/generated/map/map_stage_3_6_needle.h"
+#include "resources/generated/map/map_stage_3_6_one_way_block.h"
+#include "resources/generated/map/map_stage_3_6_front.h"
+#include "resources/generated/map/map_stage_3_7_block.h"
+#include "resources/generated/map/map_stage_3_7_ladder.h"
+#include "resources/generated/map/map_stage_3_7_needle.h"
+#include "resources/generated/map/map_stage_3_7_one_way_block.h"
+#include "resources/generated/map/map_stage_4_1_block.h"
+#include "resources/generated/map/map_stage_4_1_ladder.h"
+#include "resources/generated/map/map_stage_4_1_needle.h"
+#include "resources/generated/map/map_stage_4_1_one_way_block.h"
+#include "resources/generated/map/map_stage_4_2_block.h"
+#include "resources/generated/map/map_stage_4_2_ladder.h"
+#include "resources/generated/map/map_stage_4_2_needle.h"
+#include "resources/generated/map/map_stage_4_2_one_way_block.h"
+#include "resources/generated/map/map_stage_4_3_block.h"
+#include "resources/generated/map/map_stage_4_3_ladder.h"
+#include "resources/generated/map/map_stage_4_3_water.h"
+#include "resources/generated/map/map_stage_4_3_needle.h"
+#include "resources/generated/map/map_stage_4_3_one_way_block.h"
+#include "resources/generated/map/map_stage_4_3_front.h"
+#include "resources/generated/map/map_stage_4_4_block.h"
+#include "resources/generated/map/map_stage_4_4_ladder.h"
+#include "resources/generated/map/map_stage_4_4_water.h"
+#include "resources/generated/map/map_stage_4_4_needle.h"
+#include "resources/generated/map/map_stage_4_4_one_way_block.h"
+#include "resources/generated/map/map_stage_4_4_front.h"
+#include "resources/generated/map/map_stage_4_5_block.h"
+#include "resources/generated/map/map_stage_4_5_ladder.h"
+#include "resources/generated/map/map_stage_4_5_water.h"
+#include "resources/generated/map/map_stage_4_5_needle.h"
+#include "resources/generated/map/map_stage_4_5_one_way_block.h"
+#include "resources/generated/map/map_stage_4_5_front.h"
+#include "resources/generated/map/map_stage_4_6_block.h"
+#include "resources/generated/map/map_stage_4_6_ladder.h"
+#include "resources/generated/map/map_stage_4_6_water.h"
+#include "resources/generated/map/map_stage_4_6_needle.h"
+#include "resources/generated/map/map_stage_4_6_one_way_block.h"
+#include "resources/generated/map/map_stage_4_6_front.h"
+#include "resources/generated/map/map_stage_4_7_block.h"
+#include "resources/generated/map/map_stage_4_7_ladder.h"
+#include "resources/generated/map/map_stage_4_7_water.h"
+#include "resources/generated/map/map_stage_4_7_needle.h"
+#include "resources/generated/map/map_stage_4_7_one_way_block.h"
+#include "resources/generated/map/map_stage_4_7_front.h"
+#include "resources/generated/map/map_stage_5_1_block.h"
+#include "resources/generated/map/map_stage_5_1_ladder.h"
+#include "resources/generated/map/map_stage_5_1_water.h"
+#include "resources/generated/map/map_stage_5_1_needle.h"
+#include "resources/generated/map/map_stage_5_1_one_way_block.h"
+#include "resources/generated/map/map_stage_5_1_front.h"
+
+
 
 #include "resources/generated/map/map_log_terminal_back.h"
 #include "resources/generated/map/map_log_terminal_block.h"
@@ -484,6 +539,185 @@ void Stage::setup(StageId id) {
 
         needle_.set_maps(map_stage_3_5_needle, tileset_map_elements, &map_stage_3_5_needle);
         needle_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage3_6:
+        block_.set_maps(map_stage_3_6_block, tileset_map_elements, &map_stage_3_6_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_3_6_one_way_block, tileset_map_elements, &map_stage_3_6_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_3_6_ladder, tileset_map_elements, &map_stage_3_6_ladder);
+        ladder_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_3_6_needle, tileset_map_elements, &map_stage_3_6_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_3_6_front, tileset_map_elements, &map_stage_3_6_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage3_7:
+        block_.set_maps(map_stage_3_7_block, tileset_map_elements, &map_stage_3_7_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_3_7_one_way_block, tileset_map_elements, &map_stage_3_7_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_3_7_ladder, tileset_map_elements, &map_stage_3_7_ladder);
+        ladder_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_3_7_needle, tileset_map_elements, &map_stage_3_7_needle);
+        needle_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_1:
+        block_.set_maps(map_stage_4_1_block, tileset_map_elements, &map_stage_4_1_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_1_one_way_block, tileset_map_elements, &map_stage_4_1_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_1_ladder, tileset_map_elements, &map_stage_4_1_ladder);
+        ladder_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_1_needle, tileset_map_elements, &map_stage_4_1_needle);
+        needle_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_2:
+        block_.set_maps(map_stage_4_2_block, tileset_map_elements, &map_stage_4_2_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_2_one_way_block, tileset_map_elements, &map_stage_4_2_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_2_ladder, tileset_map_elements, &map_stage_4_2_ladder);
+        ladder_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_2_needle, tileset_map_elements, &map_stage_4_2_needle);
+        needle_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_3:
+        block_.set_maps(map_stage_4_3_block, tileset_map_elements, &map_stage_4_3_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_3_one_way_block, tileset_map_elements, &map_stage_4_3_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_3_ladder, tileset_map_elements, &map_stage_4_3_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_4_3_water, tileset_map_elements, &map_stage_4_3_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_3_needle, tileset_map_elements, &map_stage_4_3_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_4_3_front, tileset_map_elements, &map_stage_4_3_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_4:
+        block_.set_maps(map_stage_4_4_block, tileset_map_elements, &map_stage_4_4_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_4_one_way_block, tileset_map_elements, &map_stage_4_4_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_4_ladder, tileset_map_elements, &map_stage_4_4_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_4_4_water, tileset_map_elements, &map_stage_4_4_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_4_needle, tileset_map_elements, &map_stage_4_4_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_4_4_front, tileset_map_elements, &map_stage_4_4_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_5:
+        block_.set_maps(map_stage_4_5_block, tileset_map_elements, &map_stage_4_5_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_5_one_way_block, tileset_map_elements, &map_stage_4_5_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_5_ladder, tileset_map_elements, &map_stage_4_5_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_4_5_water, tileset_map_elements, &map_stage_4_5_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_5_needle, tileset_map_elements, &map_stage_4_5_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_4_5_front, tileset_map_elements, &map_stage_4_5_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_6:
+        block_.set_maps(map_stage_4_6_block, tileset_map_elements, &map_stage_4_6_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_6_one_way_block, tileset_map_elements, &map_stage_4_6_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_6_ladder, tileset_map_elements, &map_stage_4_6_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_4_6_water, tileset_map_elements, &map_stage_4_6_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_6_needle, tileset_map_elements, &map_stage_4_6_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_4_6_front, tileset_map_elements, &map_stage_4_6_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage4_7:
+        block_.set_maps(map_stage_4_7_block, tileset_map_elements, &map_stage_4_7_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_4_7_one_way_block, tileset_map_elements, &map_stage_4_7_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_4_7_ladder, tileset_map_elements, &map_stage_4_7_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_4_7_water, tileset_map_elements, &map_stage_4_7_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_4_7_needle, tileset_map_elements, &map_stage_4_7_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_4_7_front, tileset_map_elements, &map_stage_4_7_front);
+        front_.set_all_enabled(true);
+        break;
+
+    case StageId::Stage5_1:
+        block_.set_maps(map_stage_5_1_block, tileset_map_elements, &map_stage_5_1_block);
+        block_.set_all_enabled(true);
+
+        one_way_block_.set_maps(map_stage_5_1_one_way_block, tileset_map_elements, &map_stage_5_1_one_way_block);
+        one_way_block_.set_all_enabled(true);
+
+        ladder_.set_maps(map_stage_5_1_ladder, tileset_map_elements, &map_stage_5_1_ladder);
+        ladder_.set_all_enabled(true);
+
+        water_.set_maps(map_stage_5_1_water, tileset_map_elements, &map_stage_5_1_water);
+        water_.set_all_enabled(true);
+
+        needle_.set_maps(map_stage_5_1_needle, tileset_map_elements, &map_stage_5_1_needle);
+        needle_.set_all_enabled(true);
+
+        front_.set_maps(map_stage_5_1_front, tileset_map_elements, &map_stage_5_1_front);
+        front_.set_all_enabled(true);
         break;
 
     case StageId::Shop:

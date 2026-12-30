@@ -57,6 +57,10 @@ void update_movement(SceneContext& scx) {
     scx.player.update_movement(is_just_off_board(scx));
 
     if ( scx.objs ) {
+        for ( auto* prop : scx.objs->props() ) {
+            prop->update_movement();
+        }
+
         for ( auto* block : scx.objs->blocks() ) {
             block->update_movement();
         }
@@ -299,14 +303,14 @@ void update(
 bool check_scene_transition_request(
     const SceneContext& scx, 
     const GameOverEffect& game_over_effect,
-    SceneId& id_next
+    SceneTransitionRequest& scene_trans_request
 ) {
     const SceneTransitionRequest * request = nullptr;
     if ( scx.objs ) {
         for ( auto* prop : scx.objs->props() ) {
             request = prop->take_scene_transition_request();
             if ( request ) {
-                id_next = request->id_next;
+                scene_trans_request = *request;
                 return true;
             }
         }
@@ -316,14 +320,14 @@ bool check_scene_transition_request(
         for ( auto* cs : scx.evts->events() ) {
             request = cs->take_scene_transition_request();
             if ( request ) {
-                id_next = request->id_next;
+                scene_trans_request = *request;
                 return true;
             }
         }
     }
 
     if ( game_over_effect.has_finished() ) {
-        id_next = SceneId::GameOver;
+        scene_trans_request = {SceneId::GameOver};
         return true;
     }
 
@@ -355,10 +359,14 @@ void draw(
     if ( scx.stage ) {
         scx.stage->draw(fb, pos);
     }
+
+    if ( scx.evts ) {
+        scx.evts->draw_effect_behind(fb, pos);
+    }
+
     if ( scx.objs ) {
         scx.objs->draw(fb, pos);
     }
-    // TODO event
 
     scx.player.draw(fb, pos);
     scx.player.attack().draw_wrap(fb, pos);

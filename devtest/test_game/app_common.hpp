@@ -72,6 +72,10 @@ void fill_color_with_alpha(
     uint8_t alpha
 );
 
+constexpr const auto cell2pixel(uint16_t row, uint16_t col) {
+    return mgc::math::Vec2i(MGC_CELL2PIXEL(row), MGC_CELL2PIXEL(col));
+}
+
 } // namespace app
 
 #endif/*MGC_APP_COMMON_HPP*/

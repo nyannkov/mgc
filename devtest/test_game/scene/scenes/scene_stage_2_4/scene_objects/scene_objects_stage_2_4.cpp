@@ -16,7 +16,7 @@ void SceneObjects_Stage2_4::init() {
     gate_2_.set_gate_type(prop::GateType::Type2);
     gate_2_.open();
     gate_2_.set_scene_transition_request(
-        { SceneId::Stage2_3 }
+        { SceneId::Stage4_7 }
     );
 
     gate_3_.spawn({MGC_CELL2PIXEL(5), MGC_CELL2PIXEL(30)});
