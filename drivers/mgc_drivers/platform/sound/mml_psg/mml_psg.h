@@ -21,7 +21,7 @@ typedef struct mgc_mml_record {
     const char *mml;  /* MML string data. */
 } mgc_mml_record_t;
 
-void mml_psg_init(float mml_proc_rate, void *ctx);
+void mml_psg_init(float mml_proc_rate);
 void mml_psg_deinit(void);
 
 bool mml_psg_play_background_music(int music_id, float fade_in_sec);
@@ -58,8 +58,14 @@ float mml_psg_get_psg_lpf_alpha(void);
 void mml_psg_set_background_music_list(const mgc_mml_record_t *records, size_t count);
 void mml_psg_set_sound_effect_list(const  mgc_mml_record_t *records, size_t count);
 
-void mml_psg_set_callback_background_music(void (*cb)(uint8_t ch, int32_t param, void * ctx));
-void mml_psg_set_callback_sound_effect(void (*cb)(uint8_t ch, int32_t param, void * ctx));
+void mml_psg_set_callback_background_music(
+    void (*cb)(uint8_t ch, int32_t param, void * ctx),
+    void *ctx
+);
+void mml_psg_set_callback_sound_effect(
+    void (*cb)(uint8_t ch, int32_t param, void * ctx),
+    void *ctx
+);
 
 void mml_psg_set_speed_factor(float factor);
 float mml_psg_get_speed_factor(void);
