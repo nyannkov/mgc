@@ -60,13 +60,11 @@ static bool psg_lpf_enabled;
 static mgc_mml_record_list_t bgm_list, se_list;
 static int current_bgm_id;
 static int current_se_id;
-static void* context;
-static void (*cb_background_music)(uint8_t ch, int32_t param, void *ctx);
-static void (*cb_sound_effect)(uint8_t ch, int32_t param, void *ctx);
 static q_t master_volume_q;
 
+static void psg_write(uint8_t addr, uint8_t data, void *user_data) {
 
-static void psg_write(uint8_t addr, uint8_t data) {
+    (void)user_data;
 
     mml_psg_port__psg_guard_enter();
 
@@ -75,19 +73,7 @@ static void psg_write(uint8_t addr, uint8_t data) {
     mml_psg_port__psg_guard_exit();
 }
 
-static void callback_wrapper_background_music(uint8_t ch, int32_t param) {
-    if ( cb_background_music != nullptr ) {
-        cb_background_music(ch, param, context);
-    }
-}
-
-static void callback_wrapper_sound_effect(uint8_t ch, int32_t param) {
-    if ( cb_sound_effect != nullptr ) {
-        cb_sound_effect(ch, param, context);
-    }
-}
-
-void mml_psg_init(float mml_proc_rate, void *ctx) {
+void mml_psg_init(float mml_proc_rate) {
 
     float proc_rate;
     if ( mml_proc_rate <= 0.0F ) {
@@ -110,15 +96,9 @@ void mml_psg_init(float mml_proc_rate, void *ctx) {
     PSG_setQuality(&psg, 0);
     PSG_setMask(&psg, 0x00);
     PSG_reset(&psg);
-    psgino_z.Initialize(psg_write, EMULATOR_CLOCK, mml_proc_rate);
+    psgino_z.Initialize(psg_write, nullptr, nullptr, EMULATOR_CLOCK, mml_proc_rate);
 
     mml_psg_port__init(EMULATOR_RATE, mml_proc_rate);
-
-    context = ctx;
-    cb_background_music = nullptr;
-    cb_sound_effect = nullptr;
-    psgino_z.SetUserCallback(callback_wrapper_background_music);
-    psgino_z.SetSeUserCallback(callback_wrapper_sound_effect);
 
     current_bgm_id = MGC_MML_RECORD_ID_NULL;
     current_se_id = MGC_MML_RECORD_ID_NULL;
@@ -278,14 +258,18 @@ void mml_psg_set_sound_effect_list(const  mgc_mml_record_t *records, size_t coun
     se_list.record_count = count;
 }
 
-void mml_psg_set_callback_background_music(void (*cb)(uint8_t ch, int32_t param, void * ctx)) {
-
-    cb_background_music = cb;
+void mml_psg_set_callback_background_music(
+    void (*cb)(uint8_t ch, int32_t param, void * ctx),
+    void *ctx
+) {
+    psgino_z.SetUserCallback(cb, ctx);
 }
 
-void mml_psg_set_callback_sound_effect(void (*cb)(uint8_t ch, int32_t param, void * ctx)) {
-
-    cb_sound_effect = cb;
+void mml_psg_set_callback_sound_effect(
+    void (*cb)(uint8_t ch, int32_t param, void * ctx),
+    void *ctx
+) {
+    psgino_z.SetSeUserCallback(cb, ctx);
 }
 
 void mml_psg_set_psg_lpf_enabled(bool enabled) {

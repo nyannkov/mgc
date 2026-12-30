@@ -45,14 +45,20 @@ struct MmlPsgSoundController : mgc::platform::sound::ISoundController {
     }
 
     void init(float mml_proc_rate = 0.0F) {
-        mml_psg_init(mml_proc_rate, this);
-        mml_psg_set_callback_background_music([](uint8_t ch, int32_t param, void *ctx) {
-            static_cast<MmlPsgSoundController*>(ctx)->on_background_music_callback(ch, param);
-        });
+        mml_psg_init(mml_proc_rate);
+        mml_psg_set_callback_background_music(
+            [](uint8_t ch, int32_t param, void *ctx) {
+                static_cast<MmlPsgSoundController*>(ctx)->on_background_music_callback(ch, param);
+            },
+            this
+        );
 
-        mml_psg_set_callback_sound_effect([](uint8_t ch, int32_t param, void *ctx) {
-            static_cast<MmlPsgSoundController*>(ctx)->on_sound_effect_callback(ch, param);
-        });
+        mml_psg_set_callback_sound_effect(
+            [](uint8_t ch, int32_t param, void *ctx) {
+                static_cast<MmlPsgSoundController*>(ctx)->on_sound_effect_callback(ch, param);
+            },
+            this
+        );
     }
 
     void deinit() {
